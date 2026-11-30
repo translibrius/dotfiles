@@ -22,11 +22,6 @@
           "paths": [
             "/home/friezy/src"
           ]
-        },
-        {
-          "paths": [
-            "/home/friezy/src/./"
-          ]
         }
       ]
     }
