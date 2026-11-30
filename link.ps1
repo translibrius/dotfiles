@@ -67,6 +67,9 @@ $links = @(
     # OpenCode v2 global config (it uses ~/.config even on Windows; the dir also holds runtime state)
     @{ Src = ".config\opencode\opencode.jsonc";    Dst = "$env:USERPROFILE\.config\opencode\opencode.jsonc" }
 
+    # Gradle user properties (daemon idle timeout). File only: ~/.gradle is mostly caches
+    @{ Src = ".gradle\gradle.properties";          Dst = "$env:USERPROFILE\.gradle\gradle.properties" }
+
     # Codex global config, hooks, rules, and skills
     @{ Src = ".codex\config.toml";                  Dst = "$env:USERPROFILE\.codex\config.toml" }
     @{ Src = ".codex\hooks.json";                   Dst = "$env:USERPROFILE\.codex\hooks.json" }
