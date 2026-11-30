@@ -17,7 +17,202 @@
   "small_model": "deepinfra/zai-org/GLM-5.3-Flash",
   "providers": {
     "deepinfra": {
-      "settings": { "apiKey": "{env:DEEPINFRA_API_KEY}" }
+      "settings": { "apiKey": "{env:DEEPINFRA_API_KEY}" },
+      // Models DeepInfra serves but OpenCode's models.dev catalog doesn't list yet.
+      // Generated from https://api.deepinfra.com/models/list (2026-11-17); prices $/Mtok.
+      "models": {
+        "anthropic/claude-opus-5-5": {
+          "name": "Claude Opus 5.5",
+          "cost": { "input": 4, "output": 20, "cache": { "read": 0.2 } },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-opus-5": {
+          "name": "Claude Opus 5",
+          "cost": { "input": 5, "output": 25 },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-opus-4-8": {
+          "name": "Claude Opus 4.8",
+          "cost": { "input": 5, "output": 25 },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-opus-4-7": {
+          "name": "Claude Opus 4.7",
+          "cost": { "input": 5, "output": 25 },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-sonnet-5-5": {
+          "name": "Claude Sonnet 5.5",
+          "cost": { "input": 2, "output": 10 },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-sonnet-5": {
+          "name": "Claude Sonnet 5",
+          "cost": { "input": 3, "output": 15 },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-sonnet-4-6": {
+          "name": "Claude Sonnet 4.6",
+          "cost": { "input": 3, "output": 15 },
+          "limit": { "context": 1000000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "anthropic/claude-haiku-4-5": {
+          "name": "Claude Haiku 4.5",
+          "cost": { "input": 1, "output": 5 },
+          "limit": { "context": 200000 },
+          "compatibility": { "cacheFormat": "anthropic" }
+        },
+        "google/gemini-3.7-flash": {
+          "name": "Gemini 3.7 Flash",
+          "cost": { "input": 0.75, "output": 3.75 },
+          "limit": { "context": 1000000 }
+        },
+        "google/gemini-3.5-flash": {
+          "name": "Gemini 3.5 Flash",
+          "cost": { "input": 1.5, "output": 9 },
+          "limit": { "context": 1000000 }
+        },
+        "google/gemini-3.1-pro": {
+          "name": "Gemini 3.1 Pro",
+          "cost": { "input": 2, "output": 12 },
+          "limit": { "context": 1000000 }
+        },
+        "google/gemini-3.1-flash-lite": {
+          "name": "Gemini 3.1 Flash Lite",
+          "cost": { "input": 0.25, "output": 1.5 },
+          "limit": { "context": 1000000 }
+        },
+        "google/gemini-2.5-pro": {
+          "name": "Gemini 2.5 Pro",
+          "cost": { "input": 1.25, "output": 10 },
+          "limit": { "context": 1000000 }
+        },
+        "google/gemini-2.5-flash": {
+          "name": "Gemini 2.5 Flash",
+          "cost": { "input": 0.3, "output": 2.5 },
+          "limit": { "context": 1000000 }
+        },
+        "google/gemma-4-31B-it-turbo": {
+          "name": "Gemma 4 31B IT Turbo",
+          "cost": { "input": 0.09, "output": 0.34, "cache": { "read": 0.05 } },
+          "limit": { "context": 262144 }
+        },
+        "google/gemma-4-31B-it-Ultra": {
+          "name": "Gemma 4 31B IT Ultra",
+          "cost": { "input": 0.27, "output": 0.76 },
+          "limit": { "context": 131072 }
+        },
+        "ByteDance/Seed-1.8": {
+          "name": "Seed 1.8",
+          "cost": { "input": 0.25, "output": 2, "cache": { "read": 0.05 } },
+          "limit": { "context": 256000 }
+        },
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": {
+          "name": "Nemotron 3 Ultra 550B A55B",
+          "cost": { "input": 0.5, "output": 2.2, "cache": { "read": 0.1 } },
+          "limit": { "context": 262144 }
+        },
+        "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B": {
+          "name": "Nemotron 3 Super 120B A12B",
+          "cost": { "input": 0.075, "output": 0.4 },
+          "limit": { "context": 262144 }
+        },
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL": {
+          "name": "Nemotron 3.5 Super VL",
+          "cost": { "input": 0.15, "output": 0.5, "cache": { "read": 0.02 } },
+          "limit": { "context": 262144 }
+        },
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning": {
+          "name": "Nemotron 3.5 Lightning",
+          "cost": { "input": 0.06, "output": 0.16, "cache": { "read": 0.03 } },
+          "limit": { "context": 262144 }
+        },
+        "inclusionAI/Ling-3.0-flash": {
+          "name": "Ling 3.0 Flash",
+          "cost": { "input": 0.06, "output": 0.18, "cache": { "read": 0.012 } },
+          "limit": { "context": 131072 }
+        },
+        "inclusionAI/Ling-3.0-flash-VL": {
+          "name": "Ling 3.0 Flash VL",
+          "cost": { "input": 0.06, "output": 0.18, "cache": { "read": 0.012 } },
+          "limit": { "context": 131072 }
+        },
+        "meta-models/Muse-Glimmer-30B": {
+          "name": "Muse Glimmer 30B",
+          "cost": { "input": 0.3, "output": 1.2, "cache": { "read": 0.04 } },
+          "limit": { "context": 131072 }
+        },
+        "ibm-granite/granite-4.2-8b": {
+          "name": "Granite 4.2 8B",
+          "cost": { "input": 0.06, "output": 0.25, "cache": { "read": 0.015 } },
+          "limit": { "context": 131072 }
+        },
+        "openai/gpt-oss-120b-Ultra": {
+          "name": "GPT OSS 120B Ultra",
+          "cost": { "input": 0.2, "output": 0.95 },
+          "limit": { "context": 131072 }
+        },
+        "Qwen/Qwen3-14B": {
+          "name": "Qwen3 14B",
+          "cost": { "input": 0.12, "output": 0.24 },
+          "limit": { "context": 40960 }
+        },
+        "Qwen/Qwen2.5-72B-Instruct": {
+          "name": "Qwen2.5 72B Instruct",
+          "cost": { "input": 0.36, "output": 0.4 },
+          "limit": { "context": 32768 },
+          "capabilities": { "reasoning": { "supported": false } }
+        },
+        "mistralai/Mistral-Small-3.2-24B-Instruct-2506": {
+          "name": "Mistral Small 3.2 24B",
+          "cost": { "input": 0.075, "output": 0.2 },
+          "limit": { "context": 128000 },
+          "capabilities": { "reasoning": { "supported": false } }
+        },
+        "mistralai/Mistral-Nemo-Instruct-2407": {
+          "name": "Mistral Nemo Instruct 2407",
+          "cost": { "input": 0.029, "output": 0.03 },
+          "limit": { "context": 131072 },
+          "capabilities": { "reasoning": { "supported": false } }
+        },
+        "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo": {
+          "name": "Llama 3.1 8B Instruct Turbo",
+          "cost": { "input": 0.02, "output": 0.04 },
+          "limit": { "context": 131072 },
+          "capabilities": { "reasoning": { "supported": false } }
+        },
+        "microsoft/phi-4": {
+          "name": "Phi 4",
+          "cost": { "input": 0.07, "output": 0.14 },
+          "limit": { "context": 16384 },
+          "capabilities": { "tools": false, "reasoning": { "supported": false } }
+        },
+        "nvidia/Nemotron-Content-Safety-3.5": {
+          "name": "Nemotron Content Safety 3.5",
+          "cost": { "input": 0.2, "output": 0.2 },
+          "limit": { "context": 131072 },
+          "capabilities": { "tools": false, "reasoning": { "supported": false } }
+        },
+        "Sao10K/L3.1-70B-Euryale-v2.2": {
+          "name": "L3.1 70B Euryale v2.2",
+          "cost": { "input": 0.85, "output": 0.85 },
+          "limit": { "context": 131072 },
+          "capabilities": { "tools": false, "reasoning": { "supported": false } }
+        },
+        "Sao10K/L3-8B-Lunaris-v1-Turbo": {
+          "name": "L3 8B Lunaris v1 Turbo",
+          "cost": { "input": 0.04, "output": 0.05 },
+          "limit": { "context": 8192 },
+          "capabilities": { "tools": false, "reasoning": { "supported": false } }
+        }
+      }
     },
     // old Z.AI Coding Plan, still pickable in /models while ZAI_API_KEY exists
     "zai-coding-plan": {
