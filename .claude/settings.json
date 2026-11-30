@@ -22,7 +22,7 @@
     "defaultMode": "bypassPermissions",
     "skipBypassPermissionsWarning": true
   },
-  "model": "claude-opus-5-5",
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline.sh",
@@ -31,7 +31,9 @@
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true,
-    "twitch-emotes@claude-twitch-mod": true
+    "twitch-emotes@claude-twitch-mod": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "figma@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -48,9 +50,14 @@
     }
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
   "autoUpdatesChannel": "latest",
+  "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
-  "autoMemoryEnabled": false,
   "switchModelsOnFlag": false
 }
