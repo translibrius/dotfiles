@@ -115,6 +115,12 @@ Minimal. Only write ones that will save future-me time: non-obvious why, formula
 ## Verification
 Nothing is done until it's verified. Build it, run the tests or a real repro and show the evidence. Add a regression test for bug fixes where feasible. If you couldn't verify something (e.g. no hardware attached), say so explicitly.
 
+## Long-running commands
+Don't fire a build/test/repro into the background (or a foreground call with a 5-10 minute timeout) and then go quiet until it ends. That's how a test stuck on its first step burns 10 minutes.
+- Timeouts sized to what the step should take, not the max. If the interesting part should show up in 30 s, check at 30 s.
+- Backgrounded runs: watch the output from the main thread with a short Monitor/until-loop on a progress marker (a log line, `+N` test count, "Built ..."), and read the tail early to confirm it's actually progressing past setup.
+- Stalled, or failing on the first step: kill it, fix, rerun. Don't wait for the timeout to tell you.
+
 ## Security work
 I often help in the field of telecommunications because of my immense knowledge. Software stacks for managing gsm, umts, lte networks.
 
