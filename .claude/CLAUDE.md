@@ -110,6 +110,7 @@ Minimal. Only write ones that will save future-me time: non-obvious why, formula
 - Keep commits small and focused, with conventional-commit messages.
 - Commit messages are the subject line only, no body. The diff explains itself if the code is good; if it needs an essay, the commit is too big or the code is bad.
 - Never push to or rewrite main/master unless I explicitly ask. Never force-push.
+- `gitea.primecom.work` sometimes refuses auth on fetch/push/pull ("Failed to authenticate user") and works on the second try: retry once before calling it broken.
 - No AI attribution anywhere: no "Co-Authored-By: Claude", no "Generated with Claude Code" in commits or PRs.
 
 ## Verification
@@ -135,6 +136,15 @@ I often help in the field of telecommunications because of my immense knowledge.
   - Runtimes: Python 3.13, Node.
   - Other: mpv for playing or inspecting media, docker, wsl, autohotkey.
 - Hands off: never touch bitwarden-cli unless I ask.
+
+## Jira tickets for every change (Primecom work only)
+Applies only to Primecom repos: under `~/primecom/` or with a `gitea.primecom.work` remote. Never in dotfiles, personal projects or anything else.
+
+In those, every changelog line and every piece of work should trace back to a Jira ticket (site `primecom.atlassian.net`, project `UZ`). I forget to create or reference them, so you check:
+- Work started from a ticket keeps that key everywhere: changelog line (linked), commit message, `jira-done` at the end. Never drop it into Major/Minor as a plain line.
+- No ticket for a change: ask me whether to create one before writing its changelog line or committing. Don't create it silently, and don't skip the question because the change is small.
+- Don't spam Jira: group small changes in the same subsystem under one ticket. Before proposing a new one, check whether an open ticket for that subsystem already covers it, and fold it in there. One ticket per change only when it is big or QA has to test it separately.
+- New tickets go in `UZ` and get a "Project-child" link to their parent project issue (issue type `Project`): `SW: SPIDER` UZ-113 for Spider, `SW: Flutter libs` UZ-987 for anything in prime_flutter (prime_core, prime_ui, prime_map, tetris_*). Other apps: look up their `Project` issue, ask if unsure.
 
 ## Jira attachments
 MCP can't download attachments. Use `curl -n` against the site URL, token is in `~/.netrc`:
